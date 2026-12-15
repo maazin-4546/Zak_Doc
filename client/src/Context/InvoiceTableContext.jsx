@@ -30,7 +30,7 @@ export const InvoiceTableContextProvider = ({ children }) => {
     const [isSyncing, setIsSyncing] = useState(false);
     const { totalSpending } = useContext(DashboardContext)
 
-    
+
     //* API to get user specific data
     const fetchData = async (category = 'All') => {
         const token = localStorage.getItem("token");
@@ -321,7 +321,6 @@ export const InvoiceTableContextProvider = ({ children }) => {
             return { success: false, error: error.message };
         }
     };
-
 
     //* Sync Invoices to Zoho 
     const handleSyncToZoho = async () => {

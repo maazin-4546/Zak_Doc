@@ -15,6 +15,7 @@ import InvoiceTable from "./components/InvoiceTable/InvoiceTable";
 import OnlyIfNotLoggedIn from "./middleware/OnlyIfNotLoggedIn";
 import FileUpload from "./components/FileUpload";
 
+
 const App = () => {
 
   const location = useLocation();
@@ -63,7 +64,7 @@ const App = () => {
               <Route path="/login" element={<LoginForm />} />
               <Route path="/register" element={<RegisterForm />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
-              <Route path="/reset-password/:token" element={<ResetPassword />} />              
+              <Route path="/reset-password/:token" element={<ResetPassword />} />                         
             </Route>
 
           </Routes>

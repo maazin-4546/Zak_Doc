@@ -8,10 +8,13 @@ import CategoryWiseSpends from "../Graphs/CategoryWiseSpends";
 import CategoryCount from "../Graphs/CategoryCount";
 import TotalWeeklySpending from "../Graphs/TotalWeeklySpending";
 
+
 const Dashboard = () => {
 
   const { userName } = useContext(NavbarContext)
   const { totalReceipts, totalSpending, filter, setFilter, totalCategories } = useContext(DashboardContext)
+
+
 
   const filterOptions = {
     "All Time": "all",
