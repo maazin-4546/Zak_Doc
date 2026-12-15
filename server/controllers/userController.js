@@ -177,13 +177,11 @@ const updateUserPassword = async (req, res) => {
     }
 };
 
-
 const ForgotPassword = async (req, res) => {
     try {
         const { email } = req.body;
         if (!email) return res.status(400).json({ msg: "Please provide an email" });
 
-        // Check if user exists
         const user = await User.findOne({ email });
         if (!user) return res.status(400).json({ msg: "User with this email does not exist" });
 
@@ -204,7 +202,6 @@ const ForgotPassword = async (req, res) => {
             },
         });
 
-        // Email Content
         const mailOptions = {
             from: process.env.NODEMAILER_EMAIL,
             to: email,
@@ -219,7 +216,6 @@ const ForgotPassword = async (req, res) => {
           `,
         };
 
-        // Send Email
         await transporter.sendMail(mailOptions);
 
         res.status(200).json({ msg: "Password reset link sent to your email" });

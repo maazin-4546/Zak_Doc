@@ -2,6 +2,8 @@ const Invoice = require("../models/Invoice");
 const User = require("../models/user")
 const jwt = require("jsonwebtoken");
 
+require("dotenv").config();
+
 const { getInvoices, createInvoice, getOrCreateCustomer, refreshZohoToken } = require("../services/zohoService");
 
 
@@ -111,5 +113,6 @@ const addInvoices = async (req, res) => {
         res.status(500).json({ success: false, message: "Failed to sync invoices." });
     }
 };
+
 
 module.exports = { fetchInvoices, addInvoices };

@@ -33,7 +33,8 @@ const refreshZohoToken = async () => {
         );
 
         currentAccessToken = response.data.access_token;
-        console.log("Token refreshed:", currentAccessToken.slice(0, 15) + "...");
+        // console.log("Token refreshed:", currentAccessToken.slice(0, 15) + "...");
+        console.log("Token refreshed: ", currentAccessToken);
         return currentAccessToken;
     } catch (err) {
         console.error("Error refreshing token: ", err);
@@ -165,7 +166,6 @@ const deleteZohoInvoice = async (zohoInvoiceId) => {
         return null;
     }
 };
-
 
 
 //* Refresh token once at app startup

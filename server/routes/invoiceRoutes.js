@@ -11,6 +11,7 @@ const {
     getCategoryWiseSpending,
     getInvoiceCategoryCount,
 } = require("../controllers/invoiceController");
+
 const authMiddleware = require("../middleware/authMiddleware")
 const multer = require("multer");
 const upload = multer({ dest: "uploads/" });

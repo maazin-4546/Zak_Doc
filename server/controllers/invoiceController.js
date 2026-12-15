@@ -123,15 +123,14 @@ const getInvoiceDataFromCategory = async (req, res) => {
 
         const decodedCategory = decodeURIComponent(category);
 
-        // KEY FIX: Changed 'user' to 'userId' to match your schema
         const invoices = await Invoice.find({
-            userId: userId,  // ← Changed from 'user' to 'userId'
+            userId: userId, 
             category: decodedCategory
         });
 
         res.json({
             success: true,
-            data: invoices  // Consistent response format with your other API
+            data: invoices 
         });
     } catch (error) {
         console.error("Error:", error);
@@ -148,7 +147,6 @@ const getReceiptsByDateRange = async (req, res) => {
         const { startDate, endDate } = req.query;
         const userId = req.user._id;
 
-        // Validate inputs
         if (!startDate || !endDate) {
             return res.status(400).json({
                 success: false,
