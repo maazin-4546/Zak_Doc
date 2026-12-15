@@ -23,6 +23,10 @@ const App = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
   useEffect(() => {
+    setToken(localStorage.getItem("token"));
+  }, [location.pathname]);
+
+  useEffect(() => {
     const handleStorageChange = () => {
       setToken(localStorage.getItem("token"));
     };
