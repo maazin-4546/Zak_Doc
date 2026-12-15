@@ -56,17 +56,18 @@ const App = () => {
               <Route path="/invoice-table" element={<InvoiceTable />} />
               <Route path="/user-profile" element={<UserProfileForm />} />
               <Route path="/settings" element={<SettingsPage />} />
-              <Route path="/change-password" element={<ChangePasswordForm />} />              
+              <Route path="/change-password" element={<ChangePasswordForm />} />
             </Route>
 
             {/* Public Routes */}
             <Route element={<OnlyIfNotLoggedIn />}>
+              <Route path="/" element={<LoginForm />} />
               <Route path="/login" element={<LoginForm />} />
               <Route path="/register" element={<RegisterForm />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
-              <Route path="/reset-password/:token" element={<ResetPassword />} />                         
+              <Route path="/reset-password/:token" element={<ResetPassword />} />
             </Route>
- 
+
           </Routes>
         </div>
       </div>
