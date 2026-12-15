@@ -30,7 +30,7 @@ export const DashboardContextProvider = ({ children }) => {
 
         const fetchCategoryWiseSpending = async () => {
             try {
-                const response = await axios.get(`http://localhost:5000/api/categorywise-spending?filter=${filter}`, {
+                const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/categorywise-spending?filter=${filter}`, {
                     headers: { Authorization: `Bearer ${token}` },
                 });
 
@@ -58,7 +58,7 @@ export const DashboardContextProvider = ({ children }) => {
 
         const fetchCategoryCount = async () => {
             try {
-                const response = await axios.get(`http://localhost:5000/api/invoice-category-count?filter=${filter}`, {
+                const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/invoice-category-count?filter=${filter}`, {
                     headers: { Authorization: `Bearer ${token}` },
                 });
 
@@ -86,7 +86,7 @@ export const DashboardContextProvider = ({ children }) => {
         }
 
         try {
-            const response = await axios.get(`http://localhost:5000/api/user-weekly-amounts?filter=${filter}`, {
+            const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/user-weekly-amounts?filter=${filter}`, {
                 headers: { Authorization: `Bearer ${token}` },
             });
 
@@ -110,7 +110,7 @@ export const DashboardContextProvider = ({ children }) => {
         };
 
         getData();
-    }, [token, filter]); 
+    }, [token, filter]);
 
 
     //! Main filter s
@@ -127,9 +127,9 @@ export const DashboardContextProvider = ({ children }) => {
                 };
 
                 const [weeklyRes, categoryRes, invoiceRes] = await Promise.all([
-                    axios.get(`http://localhost:5000/api/user-weekly-amounts?filter=${filter}`, { headers }),
-                    axios.get(`http://localhost:5000/api/categorywise-spending?filter=${filter}`, { headers }),
-                    axios.get(`http://localhost:5000/api/invoice-category-count?filter=${filter}`, { headers })
+                    axios.get(`${import.meta.env.VITE_API_BASE_URL}/user-weekly-amounts?filter=${filter}`, { headers }),
+                    axios.get(`${import.meta.env.VITE_API_BASE_URL}/categorywise-spending?filter=${filter}`, { headers }),
+                    axios.get(`${import.meta.env.VITE_API_BASE_URL}/invoice-category-count?filter=${filter}`, { headers })
                 ]);
 
                 setWeeklySpending(weeklyRes.data.data);
@@ -141,7 +141,7 @@ export const DashboardContextProvider = ({ children }) => {
         };
 
         fetchData();
-    }, [token, filter]); 
+    }, [token, filter]);
 
 
 

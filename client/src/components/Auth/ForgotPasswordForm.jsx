@@ -13,7 +13,7 @@ const ForgotPassword = () => {
         setLoading(true);
 
         try {
-            const res = await fetch("http://localhost:5000/user/forgot-password", {
+            const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/user/forgot-password`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ email }),
@@ -30,7 +30,7 @@ const ForgotPassword = () => {
 
     return (
         <div className="flex justify-center items-center min-h-screen">
-        <ToastContainer/>
+            <ToastContainer />
             <div className="max-w-md w-full bg-white backdrop-blur-lg shadow-xl rounded-lg p-8">
                 <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">Forgot Password</h2>
 

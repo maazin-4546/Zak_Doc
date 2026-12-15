@@ -8,7 +8,7 @@ import NavbarSecond from '../Navbar/NavbarSecond';
 
 
 const ChangePasswordForm = () => {
-    
+
     const [formData, setFormData] = useState({
         oldPassword: "",
         newPassword: "",
@@ -42,7 +42,7 @@ const ChangePasswordForm = () => {
             const userId = decoded.userId; // Adjust according to your JWT structure
 
             const response = await axios.put(
-                `http://localhost:5000/user/update-user-password/${userId}`,
+                `${import.meta.env.VITE_API_BASE_URL}/user/update-user-password/${userId}`,
                 {
                     currentPassword: formData.oldPassword,
                     newPassword: formData.newPassword,
@@ -59,7 +59,7 @@ const ChangePasswordForm = () => {
             toast.success(response.data.message || "Password changed successfully");
             localStorage.removeItem("token");
             window.location.reload();
-            setTimeout(() => navigate("/login"), 2000);            
+            setTimeout(() => navigate("/login"), 2000);
 
             // Clear the form after success
             setFormData({
@@ -78,7 +78,7 @@ const ChangePasswordForm = () => {
         <>
             <NavbarSecond title="Change Password" path=" / Password / Change Password" />
             <div className="flex items-center justify-center px-6 py-10">
-            <ToastContainer />
+                <ToastContainer />
                 <div className="w-full bg-white rounded-xl shadow-xl p-10 transition-all duration-300">
                     <h2 className="text-2xl font-semibold text-center text-gray-800 mb-2">Change Your Password</h2>
                     <p className="text-center text-gray-500 mb-8 text-sm">

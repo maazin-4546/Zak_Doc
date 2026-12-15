@@ -24,7 +24,7 @@ export default function UserProfileForm() {
                 const decodedToken = jwtDecode(token);
                 const userId = decodedToken.userId;
 
-                const response = await axios.get(`http://localhost:5000/user/single-user/${userId}`, {
+                const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/user/single-user/${userId}`, {
                     headers: {
                         Authorization: `Bearer ${token}`,
                     },
@@ -56,7 +56,7 @@ export default function UserProfileForm() {
             const userId = decodedToken.userId;
 
             const response = await axios.put(
-                `http://localhost:5000/user/update-user/${userId}`,
+                `${import.meta.env.VITE_API_BASE_URL}/user/update-user/${userId}`,
                 formData,
                 {
                     headers: {

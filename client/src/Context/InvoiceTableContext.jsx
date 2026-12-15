@@ -48,9 +48,9 @@ export const InvoiceTableContextProvider = ({ children }) => {
                 },
             };
 
-            let url = "http://localhost:5000/api/user-invoices";
+            let url = `${import.meta.env.VITE_API_BASE_URL}/user-invoices`;
             if (category !== 'All') {
-                url = `http://localhost:5000/api/user-invoices/category/${encodeURIComponent(category)}`;
+                url = `${import.meta.env.VITE_API_BASE_URL}/user-invoices/category/${encodeURIComponent(category)}`;
             }
 
             const response = await axios.get(url, config);
@@ -82,7 +82,7 @@ export const InvoiceTableContextProvider = ({ children }) => {
 
         const token = localStorage.getItem("token");
         try {
-            const response = await axios.get("http://localhost:5000/api/invoices/filter/by-date", {
+            const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/invoices/filter/by-date`, {
                 params: {
                     startDate: dayjs(startDate).format("YYYY-MM-DD"),
                     endDate: dayjs(endDate).format("YYYY-MM-DD"),
@@ -300,7 +300,7 @@ export const InvoiceTableContextProvider = ({ children }) => {
         }
 
         try {
-            const response = await fetch(`http://localhost:5000/api/delete-invoice/${invoiceId}`, {
+            const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/delete-invoice/${invoiceId}`, {
                 method: "DELETE",
                 headers: {
                     "Content-Type": "application/json",
@@ -345,7 +345,7 @@ export const InvoiceTableContextProvider = ({ children }) => {
                     category: invoice.category,
                 };
 
-                const res = await fetch("http://localhost:5000/zoho/add-invoices", {
+                const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/zoho/add-invoices`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",

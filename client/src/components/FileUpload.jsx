@@ -49,7 +49,7 @@ const FileUpload = () => {
         const token = localStorage.getItem("token");
 
         try {
-            const response = await axios.post("http://localhost:5000/extract", formData, {
+            const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/extract`, formData, {
                 headers: {
                     "Content-Type": "multipart/form-data",
                     Authorization: `Bearer ${token}`,

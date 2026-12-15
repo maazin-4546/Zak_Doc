@@ -56,7 +56,7 @@ export const NavbarContextProvider = ({ children }) => {
     // Logout Function
     const handleLogout = async () => {
         try {
-            await fetch("http://localhost:5000/user/logout", {
+            await fetch(`${import.meta.env.VITE_API_BASE_URL}/user/logout`, {
                 method: "POST",
                 credentials: "include",
             });
@@ -65,7 +65,7 @@ export const NavbarContextProvider = ({ children }) => {
             setIsLoggedIn(false);
             toast.success("Logged out successfully");
 
-            navigate("/login");              
+            navigate("/login");
         } catch (error) {
             toast.error("Something went wrong");
             console.error("Logout failed", error);

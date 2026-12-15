@@ -24,7 +24,7 @@ const UpdateInvoiceModal = ({ jsonData, setJsonData, isOpen, onClose }) => {
                     : [],
             };
 
-            const response = await axios.post("http://localhost:5000/api/invoices", payload);
+            const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/invoices`, payload);
             toast.success(response.data.message || "Saved Successfully");
             onClose();
 
