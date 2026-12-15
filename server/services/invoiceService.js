@@ -105,7 +105,7 @@ const extractTextFromPDF = (pdfPath) => {
 // **Extract invoice data from pdf using Gemini**
 const extractInvoiceFromText = async (pdfText) => {
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash-lite" });
 
     const userPrompt = `You are an expert in document data extraction. Extract only the relevant fields from this invoice document and return a **valid JSON object**. The user may upload either a **multi-page PDF** or an **image (JPG, PNG, etc.)**, so ensure proper extraction of all details from the entire document.
 
@@ -250,7 +250,7 @@ const extractInvoiceFromText = async (pdfText) => {
 // **Extract invoice data from an image using Gemini**
 const extractInvoiceFromImage = async (imagePath) => {
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash-lite" });
     const imageBase64 = imageToBase64(imagePath);
     const imageParts = [{ inlineData: { mimeType: "image/png", data: imageBase64 } }];
 
